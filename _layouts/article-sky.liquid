@@ -25,6 +25,7 @@
 <span><i class="ti ti-clock" aria-hidden="true"></i>{{ read_time }} {{ page.ui_labels.minutes | default: "min read" }}</span>
 <span><i class="ti ti-calendar" aria-hidden="true"></i>{{ page.ui_labels.published | default: "Published" }} {{ page.date | date: article_date_format }}</span>
 {% if page.last_modified_at %}<span><i class="ti ti-refresh" aria-hidden="true"></i>{{ page.ui_labels.updated | default: "Updated" }} {{ page.last_modified_at | date: article_date_format }}</span>{% endif %}
+<a class="sky-meta-x" href="https://x.com/{{ site.x_username | default: 'AgentsPulse' }}" target="_blank" rel="nofollow noopener noreferrer" data-x-cta="meta-follow"><svg viewBox="0 0 24 24" width="13" height="13" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg><span>@{{ site.x_username | default: 'AgentsPulse' }}</span></a>
 </div>
 {% if page.tags contains 'deepseek' or page.tags contains 'deepinfer' %}
 <nav class="sky-article-topics" aria-label="Article topics">
@@ -51,6 +52,7 @@
 <strong>{{ page.ui_labels.toc | default: "On this page" }}</strong>
 <ol>{% for item in page.article_toc %}<li><a href="#{{ item.id }}">{{ item.label }}</a></li>{% endfor %}</ol>
 </nav>
+{% include sky-x-cta.liquid variant="rail" %}
 </aside>
 <article class="sky-article">
 <aside class="sky-key-takeaways" aria-labelledby="key-takeaways-title">
@@ -58,6 +60,7 @@
 <ul>{% for takeaway in page.key_takeaways %}<li>{{ takeaway }}</li>{% endfor %}</ul>
 </aside>
 {{ content }}
+{% include sky-x-cta.liquid variant="end" %}
 {% if page.ads.enabled and page.ads.end %}
   {% include ad-slot.liquid slot="article_end" position="article-end" %}
 {% endif %}
@@ -77,11 +80,13 @@
 {% assign rendered_content = content | ensure_single_h1: page.title %}
 {% endif %}
 {{ rendered_content }}
+{% include sky-x-cta.liquid variant="end" %}
 </article>
 {% endif %}
 </main>
 {% include sky-footer.liquid %}
     </div>
+{% include sky-x-cta.liquid variant="script" %}
 {% if page.zoomable_images and site.enable_medium_zoom %}
     <script
       defer

@@ -1,0 +1,82 @@
+{% assign x_handle = site.x_username | default: 'AgentsPulse' %}
+{% assign x_profile = 'https://x.com/' | append: x_handle %}
+{% assign x_article_title = page.display_title | default: page.title | strip_html | strip %}
+{% assign x_article_url = page.url | absolute_url %}
+{% assign x_share_url = 'https://x.com/intent/tweet?text=' | append: x_article_title | uri_escape | append: '&url=' | append: x_article_url | uri_escape | append: '&via=' | append: x_handle %}
+{% assign x_thread_url = page.x_thread_url %}
+{% assign x_is_zh = false %}{% if page.lang contains 'zh' %}{% assign x_is_zh = true %}{% endif %}
+
+{% if include.variant == 'rail' %}
+<div class="sky-x-rail" aria-label="Updates on X">
+  <strong>{% if x_is_zh %}同步追踪{% else %}Updates{% endif %}</strong>
+  <a class="sky-x-rail-link" href="{{ x_profile }}" target="_blank" rel="nofollow noopener noreferrer" data-x-cta="rail-follow">
+    <span>{% if x_is_zh %}关注 @{{ x_handle }}{% else %}Follow @{{ x_handle }}{% endif %}</span>
+    <span class="sky-x-rail-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="sky-x-rail-sub" href="{{ x_thread_url | default: x_share_url }}" target="_blank" rel="nofollow noopener noreferrer" data-x-cta="rail-share">
+    <span>{% if x_thread_url %}{% if x_is_zh %}参与本文 X 讨论{% else %}Join the X thread{% endif %}{% else %}{% if x_is_zh %}分享这篇综述{% else %}Share this review{% endif %}{% endif %}</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+</div>
+{% elsif include.variant == 'end' %}
+<section class="sky-x-note" aria-labelledby="sky-x-note-title">
+  <div class="sky-x-note-body">
+    <p class="sky-x-note-kicker" id="sky-x-note-title">{% if x_is_zh %}追踪后续更新{% else %}Follow this research{% endif %}</p>
+    <p class="sky-x-note-text">{% if x_is_zh %}新论文拆解、对比表和勘误会第一时间发布在 <a href="{{ x_profile }}" target="_blank" rel="nofollow noopener noreferrer" data-x-cta="end-inline">@{{ x_handle }}</a>。{% else %}New paper reviews, benchmark tables, and release notes are posted first on <a href="{{ x_profile }}" target="_blank" rel="nofollow noopener noreferrer" data-x-cta="end-inline">@{{ x_handle }}</a>.{% endif %}</p>
+  </div>
+  <div class="sky-x-note-links">
+    <a class="sky-x-note-primary" href="{{ x_profile }}" target="_blank" rel="nofollow noopener noreferrer" data-x-cta="end-follow">
+      <span>{% if x_is_zh %}关注 @{{ x_handle }}{% else %}Follow on X{% endif %}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+    <a class="sky-x-note-secondary" href="{{ x_thread_url | default: x_share_url }}" target="_blank" rel="nofollow noopener noreferrer" data-x-cta="end-share">
+      <span>{% if x_thread_url %}{% if x_is_zh %}参与 X 讨论{% else %}Discuss on X{% endif %}{% else %}{% if x_is_zh %}分享本文{% else %}Share review{% endif %}{% endif %}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+{% elsif include.variant == 'script' %}
+<script>
+(function () {
+  var article = document.querySelector('.sky-research-review .sky-article');
+  if (article) {
+    var allH3 = Array.prototype.slice.call(article.querySelectorAll('h3[id]')).filter(function (el) {
+      return !el.closest('.sky-related-research, .sky-x-note, .sky-key-takeaways');
+    });
+    var paperH3 = allH3.filter(function (el) {
+      return el.querySelector('a[href*="arxiv.org"], a[href*="github.com"], a[href*="doi.org"], a[href*="openreview.net"]');
+    });
+    var targets = (paperH3.length > 0 ? paperH3 : allH3).slice(0, 8);
+    if (targets.length > 0) {
+      var pageUrl = {{ x_article_url | jsonify }};
+      var handle = {{ x_handle | jsonify }};
+      targets.forEach(function (h3) {
+        var clone = h3.cloneNode(true);
+        Array.prototype.slice.call(clone.querySelectorAll('a')).forEach(function (n) { n.remove(); });
+        var title = (clone.textContent || h3.textContent || '').trim();
+        if (!title) return;
+        var a = document.createElement('a');
+        a.className = 'sky-h3-share';
+        a.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(title + ' — AgentsPulse') + '&url=' + encodeURIComponent(pageUrl + '#' + h3.id) + '&via=' + encodeURIComponent(handle);
+        a.target = '_blank';
+        a.rel = 'nofollow noopener noreferrer';
+        a.setAttribute('aria-label', 'Share "' + title + '" on X');
+        a.setAttribute('data-x-cta', 'h3-share');
+        a.textContent = 'Share ↗';
+        h3.appendChild(a);
+      });
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-x-cta]') : null;
+    if (el && typeof window.gtag === 'function') {
+      window.gtag('event', 'x_cta_click', {
+        placement: el.getAttribute('data-x-cta'),
+        page_path: window.location.pathname
+      });
+    }
+  });
+})();
+</script>
+{% endif %}

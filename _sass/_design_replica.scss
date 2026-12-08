@@ -472,8 +472,32 @@
   }
 
   .sky-social {
+    align-items: center;
     display: flex;
-    gap: 2px;
+    gap: 4px;
+
+    .sky-soc-x {
+      align-items: center;
+      border-radius: 8px;
+      color: #475569;
+      display: inline-flex;
+      font-size: 13.5px;
+      font-weight: 500;
+      gap: 6px;
+      height: 36px;
+      padding: 0 11px;
+      text-decoration: none;
+      transition: color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+
+      span, svg { color: inherit; }
+      svg { flex-shrink: 0; height: 13px; width: 13px; }
+      &:hover {
+        background: #0032620e;
+        color: var(--sky-blue);
+        text-decoration: none;
+      }
+    }
 
     .sky-soc {
       align-items: center;
@@ -2270,6 +2294,18 @@
 
     span { align-items: center; display: inline-flex; gap: 6px; }
     i { color: var(--sky-blue); font-size: 15px; }
+
+    .sky-meta-x {
+      align-items: center;
+      color: var(--sky-blue);
+      display: inline-flex;
+      gap: 5px;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      span, svg { color: inherit; }
+      &:hover { color: #164f7d; text-decoration: underline; text-underline-offset: 3px; }
+    }
   }
 
   .sky-research-scope {
@@ -2332,6 +2368,9 @@
   }
 
   .sky-research-rail {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 108px);
     min-width: 0;
     position: sticky;
     top: 92px;
@@ -2339,7 +2378,12 @@
 
   .sky-research-toc {
     border-left: 1px solid var(--sky-border);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
     padding-left: 18px;
+    padding-right: 4px;
+    scrollbar-width: thin;
 
     > strong {
       color: var(--sky-primary);
@@ -2460,6 +2504,154 @@
     padding: 4px 0 4px 16px;
 
     p { margin: 0; overflow-wrap: anywhere; }
+  }
+
+  .sky-x-rail {
+    border-left: 1px solid var(--sky-border);
+    flex-shrink: 0;
+    margin-top: 18px;
+    padding: 16px 0 0 18px;
+    position: relative;
+
+    &::before {
+      background: var(--sky-border);
+      content: "";
+      height: 1px;
+      left: 18px;
+      position: absolute;
+      right: 24px;
+      top: 0;
+    }
+
+    > strong {
+      color: var(--sky-primary);
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .sky-x-rail-link {
+      align-items: center;
+      color: var(--sky-blue);
+      display: flex;
+      font-size: 13px;
+      font-weight: 600;
+      gap: 4px;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: color 0.15s ease, transform 0.15s ease;
+
+      span { color: inherit; }
+      .sky-x-rail-arrow { transition: transform 0.15s ease; }
+
+      &:hover {
+        color: #164f7d;
+        text-decoration: none;
+        .sky-x-rail-arrow { transform: translate(2px, -2px); }
+      }
+    }
+
+    .sky-x-rail-sub {
+      align-items: center;
+      color: #64748b;
+      display: flex;
+      font-size: 12.5px;
+      gap: 4px;
+      line-height: 1.4;
+      margin-top: 8px;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      span { color: inherit; }
+      &:hover { color: var(--sky-blue); text-decoration: none; }
+    }
+  }
+
+  .sky-x-note {
+    align-items: end;
+    border-top: 1px solid var(--sky-border);
+    display: grid;
+    gap: 20px 36px;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    margin: 52px 0 0;
+    padding: 28px 0 6px;
+
+    .sky-x-note-kicker {
+      color: var(--sky-blue);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      margin: 0 0 8px;
+      text-transform: uppercase;
+    }
+
+    .sky-x-note-text {
+      color: #334155;
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin: 0;
+      max-width: 44ch;
+
+      a {
+        color: var(--sky-blue);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: rgba(0, 50, 98, 0.28);
+        text-underline-offset: 3px;
+
+        &:hover { text-decoration-color: var(--sky-blue); }
+      }
+    }
+
+    .sky-x-note-links {
+      border-bottom: 1px solid var(--sky-border);
+      display: flex;
+      flex-direction: column;
+
+      a {
+        align-items: center;
+        border-top: 1px solid var(--sky-border);
+        display: flex;
+        font-size: 13.5px;
+        justify-content: space-between;
+        padding: 12px 2px;
+        text-decoration: none;
+        transition: color 0.15s ease;
+
+        span { color: inherit; }
+        span:last-child { transition: transform 0.15s ease; }
+        &:hover span:last-child { transform: translate(2px, -2px); }
+      }
+
+      .sky-x-note-primary {
+        color: var(--sky-blue);
+        font-weight: 700;
+      }
+
+      .sky-x-note-secondary {
+        color: #475569;
+        font-weight: 600;
+        &:hover { color: var(--sky-blue); }
+      }
+    }
+  }
+
+  .sky-article a.sky-h3-share {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 10px;
+    text-decoration: none;
+    transition: color 0.15s ease;
+    vertical-align: baseline;
+
+    &:hover {
+      color: var(--sky-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
 
   .sky-related-research {
@@ -2630,12 +2822,14 @@
 }
 
 @media (max-width: 900px) {
+  .replica-sky .sky-x-rail { display: none; }
   .replica-sky .sky-research-layout { grid-template-columns: 1fr; }
-  .replica-sky .sky-research-rail { position: static; }
+  .replica-sky .sky-research-rail { max-height: none; position: static; }
   .replica-sky .sky-research-toc {
     background: #f8fafc;
     border: 1px solid var(--sky-border);
     border-radius: 12px;
+    overflow: visible;
     padding: 16px 18px 10px;
   }
   .replica-sky .sky-research-toc ol {
@@ -2646,6 +2840,15 @@
 }
 
 @media (max-width: 640px) {
+  .replica-sky .sky-x-note {
+    gap: 18px;
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+    padding-top: 22px;
+  }
+  .replica-sky .sky-social { display: flex; gap: 4px; }
+  .replica-sky .sky-social .sky-soc { display: none; }
+  .replica-sky .sky-social .sky-soc-x { font-size: 12.5px; height: 32px; padding: 0 8px; }
   .replica-sky .sky-research-review { padding: 20px 18px 8px; }
   .replica-sky .sky-research-header {
     display: block;
